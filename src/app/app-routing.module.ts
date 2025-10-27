@@ -1,0 +1,17 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { LivroListaComponent } from './components/livro-lista/livro-lista.component';
+import { LivroDadosComponent } from './components/livro-dados/livro-dados.component';
+
+const routes: Routes = [
+  { path: 'lista', component: LivroListaComponent },
+  { path: 'dados', component: LivroDadosComponent },
+  { path: '', pathMatch: 'full', redirectTo: 'lista' },
+  { path: '**', redirectTo: 'lista' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}
